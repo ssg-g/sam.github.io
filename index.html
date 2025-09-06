@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Love</title>
+  <meta name="theme-color" content="#0B0B0B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero section" id="hero">
+    <div class="monogram">A • R</div>
+    <h1 class="title">For <span class="wine">Raven</span>, on your day</h1>
+    <p class="subtitle">A little library of our story—open any chapter.</p>
+    <button class="cta" data-target="#bookshelf">Open the Library</button>
+    <button class="cta ghost" id="soundToggle" aria-pressed="false">Sound Off</button>
+  </header>
+
+  <nav class="bookshelf section" id="bookshelf" aria-label="Chapters">
+    <h2 class="section-title">Chapters</h2>
+    <ul class="spines" id="spines">
+      <li class="spine" data-chapter="prologue"><span>Prologue</span></li>
+      <li class="spine" data-chapter="herworld"><span>Her World</span></li>
+      <li class="spine" data-chapter="moments"><span>Dog‑eared Moments</span></li>
+      <li class="spine" data-chapter="letters"><span>Letters</span></li>
+      <li class="spine" data-chapter="map"><span>Memory Map</span></li>
+      <li class="spine" data-chapter="epilogue" aria-disabled="true"><span>Epilogue</span></li>
+    </ul>
+  </nav>
+
+  <main id="pages">
+    <!-- Prologue -->
+    <section class="page" id="prologue" data-locked="false" aria-labelledby="prologue-h">
+      <h2 class="page-title" id="prologue-h">Prologue</h2>
+      <p class="lead acrostic">
+        Roses are verses, and every <b>R</b>eason I write is for <b>A</b> moment with you; the <b>V</b>elvet nights, the <b>E</b>choes of soft steps, the <b>N</b>otes we keep.
+      </p>
+      <div class="puzzle">
+        <label for="prologue-code">Type the hidden word:</label>
+        <input id="prologue-code" placeholder="•••••" maxlength="12" />
+        <button class="btn" data-action="check-prologue">Unlock</button>
+        <p class="hint">Hint: the first letters are waiting in plain sight.</p>
+      </div>
+    </section>
+
+    <!-- Her World -->
+    <section class="page" id="herworld" data-locked="true" aria-labelledby="herworld-h">
+      <h2 class="page-title" id="herworld-h">Her World</h2>
+      <div class="grid world-grid">
+        <figure class="card rose" tabindex="0" aria-label="Rose">
+          <img src="assets/rose.png" alt="A wine‑red rose" />
+          <figcaption>Hold to reveal</figcaption>
+        </figure>
+        <figure class="card book" tabindex="0" aria-label="Book">
+          <img src="assets/book.png" alt="An open book" />
+          <figcaption>Favorite Lines</figcaption>
+        </figure>
+        <figure class="card mug" tabindex="0" aria-label="Mug">
+          <img src="assets/mug.png" alt="A warm mug" />
+          <figcaption>Cozy Rituals</figcaption>
+        </figure>
+      </div>
+      <div class="puzzle">
+        <p class="cipher">Numbers whisper: 18‑1‑9‑14</p>
+        <label for="herworld-code">Decode the word:</label>
+        <input id="herworld-code" placeholder="••••" maxlength="12" />
+        <button class="btn" data-action="check-herworld">Continue</button>
+        <p class="hint">Hint: A1Z26 (A=1, B=2…).</p>
+      </div>
+    </section>
+
+    <!-- Dog-eared Moments (Petal Hunt) -->
+    <section class="page" id="moments" data-locked="true" aria-labelledby="moments-h">
+      <h2 class="page-title" id="moments-h">Dog‑eared Moments</h2>
+      <div class="petal-hunt">
+        <div id="heart-target" aria-label="Heart target"></div>
+        <svg class="petal p1" viewBox="0 0 100 100" aria-label="Petal 1"><path d="M50 10 C80 10, 95 40, 50 90 C5 40, 20 10, 50 10Z"/></svg>
+        <svg class="petal p2" viewBox="0 0 100 100" aria-label="Petal 2"><path d="M50 10 C80 10, 95 40, 50 90 C5 40, 20 10, 50 10Z"/></svg>
+        <svg class="petal p3" viewBox="0 0 100 100" aria-label="Petal 3"><path d="M50 10 C80 10, 95 40, 50 90 C5 40, 20 10, 50 10Z"/></svg>
+      </div>
+      <div class="puzzle">
+        <p>Assemble the rose to reveal the next hint.</p>
+        <button class="btn" data-action="reset-petals">Reset</button>
+      </div>
+    </section>
+
+    <!-- Letters Drawer -->
+    <section class="page" id="letters" data-locked="true" aria-labelledby="letters-h">
+      <h2 class="page-title" id="letters-h">Letters</h2>
+      <button class="drawer-toggle" aria-expanded="false">Open Letters</button>
+      <aside class="drawer" aria-hidden="true">
+        <article class="note">
+          <h3>On quiet nights</h3>
+          <p>There’s a softness in the dark, like ink on a page made of stars.</p>
+        </article>
+        <article class="note">
+          <h3>The little things</h3>
+          <p>The way tea cools while a chapter warms; the hush between words is where love sits.</p>
+        </article>
+      </aside>
+      <div class="puzzle">
+        <p>Caesar shift by +3: BPLORJXH</p>
+        <label for="letters-code">Decode the word:</label>
+        <input id="letters-code" placeholder="••••••••" maxlength="12" />
+        <button class="btn" data-action="check-letters">Continue</button>
+        <p class="hint">Hint: Shift each letter forward by 3.</p>
+      </div>
+    </section>
+
+    <!-- Memory Map -->
+    <section class="page" id="map" data-locked="true" aria-labelledby="map-h">
+      <h2 class="page-title" id="map-h">Memory Map</h2>
+      <div class="mapwrap">
+        <div class="pin" data-key="firstdate" style="left:20%;top:40%"></div>
+        <div class="pin" data-key="bookstore" style="left:55%;top:30%"></div>
+        <div class="pin" data-key="rainwalk" style="left:70%;top:65%"></div>
+      </div>
+      <div class="puzzle">
+        <p>Tap the place where we first met.</p>
+      </div>
+    </section>
+
+    <!-- Epilogue (Locked until hunt complete) -->
+    <section class="page" id="epilogue" data-locked="true" aria-labelledby="epilogue-h">
+      <h2 class="page-title" id="epilogue-h">Epilogue</h2>
+      <p class="lead">You found every whisper. Here’s the plan for your day.</p>
+      <a class="cta" id="downloadPlan" href="assets/surprise.pdf" download>Open Surprise</a>
+      <button class="cta ghost" id="addToCalendar">Add to Calendar</button>
+    </section>
+  </main>
+
+  <footer class="section footer">
+    <small>Made with love • 2025</small>
+  </footer>
+
+  <!-- GSAP + Plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
